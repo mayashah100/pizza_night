@@ -344,7 +344,7 @@ export function OrderStatusTracker({
             <div className="flex items-baseline justify-between gap-4">
               <dt className="text-espresso-500 font-medium">Cheese</dt>
               <dd className="font-semibold text-espresso-900 text-right">
-                {order.has_cheese ? "Melted Mozzarella" : "No Cheese"}
+                {order.has_cheese ? "Melted Cheddar" : "No Cheese"}
               </dd>
             </div>
             <div className="flex items-start justify-between gap-4 pt-1 border-t border-cream-200">

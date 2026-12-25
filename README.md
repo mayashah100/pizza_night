@@ -8,7 +8,7 @@ A mobile-first, real-time home pizzeria web app built with **Next.js (App Router
 
 - **Guest Ordering Flow (`/`)**
   1. **Name Entry** — Warm welcome screen with bottom-anchored `Next` button.
-  2. **Build Your Pizza** — Sticky top 1/3 spinning layered SVG pizza that animates sauce, melted mozzarella cheese, and toppings in real time, paired with a scrollable bottom 2/3 menu synced live from Supabase.
+  2. **Build Your Pizza** — Sticky top 1/3 spinning layered SVG pizza that animates sauce, melted cheddar cheese, and toppings in real time, paired with a scrollable bottom 2/3 menu synced live from Supabase.
   3. **Confirmation ("Ready?")** — Large centered spinning pizza preview, lock-in notice, prominent `Yes!` submit button (with duplicate-submit protection), and `localStorage` persistence.
   4. **Live Order Status** — Real-time tracker (`Order Received` → `In Progress (In the Oven!)` → `Done!`) with celebratory confetti, gentle chime, and haptic vibration when the pizza is ready.
 - **Kitchen Dashboard (`/kitchen`)**

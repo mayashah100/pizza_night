@@ -371,7 +371,7 @@ export function KitchenDashboard() {
           <li>
             <span className="font-semibold text-espresso-700">Cheese:</span>{" "}
             {order.has_cheese ? (
-              <span className="font-bold text-espresso-900">Cheese</span>
+              <span className="font-bold text-espresso-900">Cheddar</span>
             ) : (
               <span className="inline-block rounded-md bg-tomato-100 px-2 py-0.5 text-sm font-extrabold text-tomato-700">
                 No Cheese

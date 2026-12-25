@@ -531,7 +531,7 @@ export function GuestOrderFlow() {
                 </svg>
                 <div className="text-left">
                   <p className="font-bold text-sm text-espresso-900">
-                    Melted Mozzarella
+                    Melted Cheddar
                   </p>
                   <p className="text-xs text-espresso-500">
                     {hasCheese ? "Yes, pile on the cheese!" : "No cheese (dairy-free)"}
@@ -684,7 +684,7 @@ export function GuestOrderFlow() {
                     : "bg-cream-200 border-cream-300 text-espresso-700"
                 }`}
               >
-                {hasCheese ? "Cheese" : "No Cheese"}
+                {hasCheese ? "Cheddar" : "No Cheese"}
               </span>
               {selectedToppingItems.length > 0 ? (
                 selectedToppingItems.map((topping) => (

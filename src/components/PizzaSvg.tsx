@@ -248,9 +248,9 @@ export function PizzaSvg({
           </radialGradient>
 
           <radialGradient id={`cheese-${uid}`} cx="45%" cy="42%" r="58%">
-            <stop offset="0%" stopColor="#FFFBEF" />
-            <stop offset="68%" stopColor="#FCEEB8" />
-            <stop offset="100%" stopColor="#F2D479" />
+            <stop offset="0%" stopColor="#FFF0A8" />
+            <stop offset="68%" stopColor="#F9D15C" />
+            <stop offset="100%" stopColor="#E6AE35" />
           </radialGradient>
         </defs>
 
@@ -361,7 +361,7 @@ export function PizzaSvg({
           </g>
         )}
 
-        {/* 3. MELTED MOZZARELLA CHEESE LAYER */}
+        {/* 3. MELTED CHEDDAR CHEESE LAYER */}
         <g
           className="transition-all duration-300 ease-out"
           style={{
@@ -370,7 +370,7 @@ export function PizzaSvg({
             transformOrigin: "150px 150px",
           }}
         >
-          {/* Scalloped melted mozzarella base so sauce peeks gently around the edges */}
+          {/* Scalloped melted cheddar base so sauce peeks gently around the edges */}
           <path
             d="M150 48
                C171 48 186 58 202 65
@@ -387,8 +387,8 @@ export function PizzaSvg({
             fill={`url(#cheese-${uid})`}
             opacity="0.94"
           />
-          {/* Creamy mozzarella puddles */}
-          <g fill="#FFFDF4" opacity="0.72">
+          {/* Creamy cheddar puddles */}
+          <g fill="#FFF7C8" opacity="0.72">
             <ellipse cx="116" cy="108" rx="22" ry="16" transform="rotate(-18 116 108)" />
             <ellipse cx="186" cy="112" rx="20" ry="15" transform="rotate(24 186 112)" />
             <ellipse cx="198" cy="176" rx="22" ry="16" transform="rotate(-22 198 176)" />
