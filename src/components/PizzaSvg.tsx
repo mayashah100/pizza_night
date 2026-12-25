@@ -22,76 +22,102 @@ interface Spot {
   scale?: number;
 }
 
-const MUSHROOM_SPOTS: Spot[] = [
-  { x: 112, y: 88, r: -28, scale: 1 },
-  { x: 186, y: 84, r: 35, scale: 0.96 },
-  { x: 222, y: 148, r: 78, scale: 1 },
-  { x: 190, y: 210, r: 142, scale: 0.95 },
-  { x: 116, y: 214, r: -140, scale: 1 },
-  { x: 78, y: 152, r: -82, scale: 0.95 },
-  { x: 148, y: 132, r: 14, scale: 0.92 },
-  { x: 154, y: 180, r: -165, scale: 0.92 },
-];
+const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5)); // ~137.508° (Vogel's spiral)
 
-const SWEETCORN_SPOTS: Spot[] = [
-  { x: 135, y: 74, r: 12 },
-  { x: 168, y: 78, r: -24 },
-  { x: 208, y: 112, r: 44 },
-  { x: 226, y: 164, r: 85 },
-  { x: 198, y: 196, r: 130 },
-  { x: 154, y: 224, r: 170 },
-  { x: 102, y: 202, r: -135 },
-  { x: 74, y: 166, r: -95 },
-  { x: 92, y: 114, r: -40 },
-  { x: 132, y: 152, r: 22 },
-  { x: 174, y: 150, r: -18 },
-];
+interface GoldenSpiralOptions {
+  count: number;
+  maxRadius?: number;
+  angleOffsetDeg?: number;
+  radialPhase?: number;
+  rotationSeed?: number;
+  scaleVariance?: boolean;
+}
 
-const PEPPER_SPOTS: Spot[] = [
-  { x: 146, y: 76, r: 18, scale: 1 },
-  { x: 208, y: 122, r: 68, scale: 0.96 },
-  { x: 206, y: 188, r: 128, scale: 1 },
-  { x: 144, y: 222, r: 192, scale: 0.96 },
-  { x: 92, y: 182, r: -120, scale: 1 },
-  { x: 96, y: 118, r: -52, scale: 0.96 },
-  { x: 156, y: 144, r: 42, scale: 0.9 },
-  { x: 128, y: 168, r: -148, scale: 0.9 },
-];
+/**
+ * Generates evenly area-distributed topping positions across the entire pizza
+ * (center, middle, and outer zones) using a golden-angle phyllotaxis spiral.
+ * Staggering angleOffsetDeg and radialPhase per topping prevents clustering
+ * and reduces overlap when multiple toppings are selected together.
+ */
+function buildGoldenSpiralSpots({
+  count,
+  maxRadius = 91,
+  angleOffsetDeg = 0,
+  radialPhase = 0.5,
+  rotationSeed = 0,
+  scaleVariance = true,
+}: GoldenSpiralOptions): Spot[] {
+  const angleOffset = (angleOffsetDeg * Math.PI) / 180;
+  const spots: Spot[] = [];
 
-const BLACK_OLIVE_SPOTS: Spot[] = [
-  { x: 126, y: 98, r: 0 },
-  { x: 178, y: 102, r: 0 },
-  { x: 214, y: 138, r: 0 },
-  { x: 202, y: 182, r: 0 },
-  { x: 166, y: 212, r: 0 },
-  { x: 116, y: 200, r: 0 },
-  { x: 86, y: 160, r: 0 },
-  { x: 96, y: 116, r: 0 },
-  { x: 150, y: 156, r: 0 },
-];
+  for (let i = 0; i < count; i++) {
+    const t = (i + radialPhase) / count;
+    const radius = maxRadius * Math.sqrt(t);
+    const angle = angleOffset + i * GOLDEN_ANGLE;
+    const x = Math.round(150 + Math.cos(angle) * radius);
+    const y = Math.round(150 + Math.sin(angle) * radius);
+    const r =
+      Math.round(((angle * 180) / Math.PI + rotationSeed + i * 37) % 360) - 180;
+    const scale = scaleVariance
+      ? Number((0.92 + ((i * 7 + rotationSeed) % 5) * 0.032).toFixed(2))
+      : 1;
+    spots.push({ x, y, r, scale });
+  }
 
-const GREEN_OLIVE_SPOTS: Spot[] = [
-  { x: 154, y: 92, r: 15 },
-  { x: 196, y: 118, r: 40 },
-  { x: 216, y: 168, r: 80 },
-  { x: 178, y: 204, r: 120 },
-  { x: 132, y: 216, r: 160 },
-  { x: 94, y: 186, r: -140 },
-  { x: 84, y: 138, r: -85 },
-  { x: 116, y: 106, r: -35 },
-  { x: 164, y: 140, r: 50 },
-];
+  return spots;
+}
 
-const JALAPENO_SPOTS: Spot[] = [
-  { x: 138, y: 106, r: -18 },
-  { x: 188, y: 108, r: 28 },
-  { x: 212, y: 156, r: 74 },
-  { x: 184, y: 198, r: 125 },
-  { x: 136, y: 196, r: -165 },
-  { x: 98, y: 168, r: -110 },
-  { x: 102, y: 126, r: -52 },
-  { x: 154, y: 152, r: 12 },
-];
+const MUSHROOM_SPOTS: Spot[] = buildGoldenSpiralSpots({
+  count: 10,
+  maxRadius: 90,
+  angleOffsetDeg: 12,
+  radialPhase: 0.42,
+  rotationSeed: 18,
+});
+
+const SWEETCORN_SPOTS: Spot[] = buildGoldenSpiralSpots({
+  count: 13,
+  maxRadius: 93,
+  angleOffsetDeg: 72,
+  radialPhase: 0.56,
+  rotationSeed: 45,
+  scaleVariance: false,
+});
+
+const PEPPER_SPOTS: Spot[] = buildGoldenSpiralSpots({
+  count: 10,
+  maxRadius: 90,
+  angleOffsetDeg: 132,
+  radialPhase: 0.36,
+  rotationSeed: 90,
+});
+
+const BLACK_OLIVE_SPOTS: Spot[] = buildGoldenSpiralSpots({
+  count: 10,
+  maxRadius: 92,
+  angleOffsetDeg: 192,
+  radialPhase: 0.62,
+  rotationSeed: 0,
+  scaleVariance: false,
+});
+
+const GREEN_OLIVE_SPOTS: Spot[] = buildGoldenSpiralSpots({
+  count: 10,
+  maxRadius: 91,
+  angleOffsetDeg: 252,
+  radialPhase: 0.48,
+  rotationSeed: 30,
+  scaleVariance: false,
+});
+
+const JALAPENO_SPOTS: Spot[] = buildGoldenSpiralSpots({
+  count: 10,
+  maxRadius: 90,
+  angleOffsetDeg: 312,
+  radialPhase: 0.54,
+  rotationSeed: 64,
+  scaleVariance: false,
+});
 
 function hashString(input: string): number {
   let hash = 2166136261;
@@ -138,25 +164,13 @@ function resolveSauceKind(slug: string | null, name?: string | null):
 
 function buildCustomSpots(seedKey: string): Spot[] {
   const hash = hashString(seedKey);
-  const baseAngle = (hash % 360) * (Math.PI / 180);
-  const spots: Spot[] = [];
-  const count = 8;
-
-  for (let i = 0; i < count; i++) {
-    const isInner = i >= 6;
-    const angle = isInner
-      ? baseAngle + ((i - 6) * Math.PI) + 0.55
-      : baseAngle + (i * (Math.PI * 2)) / 6 + ((hash >> (i % 5)) % 7) * 0.03;
-    const radius = isInner ? 30 + ((hash + i * 11) % 14) : 64 + ((hash + i * 17) % 24);
-    spots.push({
-      x: Math.round(150 + Math.cos(angle) * radius),
-      y: Math.round(150 + Math.sin(angle) * radius),
-      r: ((hash + i * 53) % 360) - 180,
-      scale: 0.92 + ((hash + i) % 3) * 0.08,
-    });
-  }
-
-  return spots;
+  return buildGoldenSpiralSpots({
+    count: 10,
+    maxRadius: 90,
+    angleOffsetDeg: hash % 360,
+    radialPhase: 0.35 + ((hash >> 4) % 30) / 100,
+    rotationSeed: (hash >> 8) % 180,
+  });
 }
 
 const FALLBACK_TOPPING_COLORS = [
